@@ -19,9 +19,9 @@ async function gql(query, variables) {
 
 export async function run(event, fullName, call = gql) {
   const [o, n] = fullName.split('/');
-  const cats = (await call('query($o:String!,$n:String!){repository(owner:$o,name:$n){discussionCategories(first:25){nodes{id name}}}}', { o, n }))
+  const cats = (await call('query($o:String!,$n:String!){repository(owner:$o,name:$n){discussionCategories(first:25){nodes{id name isAnswerable}}}}', { o, n }))
     .repository.discussionCategories.nodes;
-  console.log('Categories:', cats.map(c => c.name).join(' | '));
+  console.log('Categories:', cats.map(c => c.name + (c.isAnswerable ? ' (Q&A format)' : '')).join(' | '));
   const updates = cats.find(c => isUpdates(c.name));
   if (updates) {
     let after = null;
