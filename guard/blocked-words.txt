@@ -1,0 +1,22 @@
+# The Mess Hall guard: comments containing any of these are hidden automatically.
+# Slurs only. Swearing is allowed in The Mess Hall, so ordinary curse words are NOT listed.
+# One word or phrase per line. Lines starting with # are ignored. Plurals ending in "s" are caught too.
+# Words with innocent everyday meanings are left out on purpose, to avoid hiding innocent posts.
+nigger
+nigga
+niggah
+sandnigger
+kike
+spic
+wetback
+beaner
+gook
+zipperhead
+raghead
+towelhead
+paki
+jigaboo
+porch monkey
+faggot
+tranny
+retard

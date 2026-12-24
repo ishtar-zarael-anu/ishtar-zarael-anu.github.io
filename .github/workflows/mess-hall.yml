@@ -1,0 +1,65 @@
+# The Mess Hall: runs by itself, free on a public repository, no upkeep needed.
+# - Guard: hides (minimizes) any new or edited comment containing a word from guard/blocked-words.txt.
+#   It never locks or closes anything.
+# - Crew roster: recounts every member's comments and replies, writes crew.json, and publishes the site.
+# - Forums: finds the Discussions categories, so a new forum lights up on the page by itself (forum.json).
+# One-time setup: Settings > Pages > Source: "GitHub Actions"; Settings > General > Features: Discussions on.
+# Runs on forum activity (these never switch off), on every push, and weekly as a backup.
+name: Mess Hall
+
+on:
+  discussion_comment:
+    types: [created, edited, deleted]
+  discussion:
+    types: [created, deleted]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  discussions: write
+  pages: write
+  id-token: write
+
+jobs:
+  guard:
+    if: github.event_name == 'discussion_comment' && github.event.action != 'deleted'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Hide comments that contain slurs
+        run: node tools/guard.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  roster:
+    needs: guard
+    if: always() && !github.event.repository.private
+    runs-on: ubuntu-latest
+    # Only this job queues. The guard above checks every comment, even when many arrive at once.
+    concurrency:
+      group: mess-hall
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Count posts and write crew.json
+        run: node tools/crew-count.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Find the forums and the chat
+        run: node tools/forum-setup.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Gather the site
+        run: rsync -a --exclude='.git' --exclude='.github' --exclude='tools' --exclude='guard' ./ _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5

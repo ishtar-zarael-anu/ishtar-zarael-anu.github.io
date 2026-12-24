@@ -1,0 +1,11 @@
+{
+  "counts": "comments and replies in The Mess Hall",
+  "ranks": [
+    {"name": "Cadet",      "posts": 1,   "badge": "ranks/cadet.svg"},
+    {"name": "Ensign",     "posts": 10,  "badge": "ranks/ensign.svg"},
+    {"name": "Lieutenant", "posts": 25,  "badge": "ranks/lieutenant.svg"},
+    {"name": "Commander",  "posts": 50,  "badge": "ranks/commander.svg"},
+    {"name": "Captain",    "posts": 100, "badge": "ranks/captain.svg"},
+    {"name": "Commodore",  "posts": 250, "badge": "ranks/commodore.svg"}
+  ]
+}

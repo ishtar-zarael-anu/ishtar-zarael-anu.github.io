@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://giscus.app; style-src 'self' https://giscus.app; img-src 'self' data: https://archive.org https://*.archive.org; media-src 'self' https://archive.org https://*.archive.org; font-src 'self'; connect-src 'self'; frame-src https://giscus.app; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Mess Hall | Ishtar Zarael Anu</title>
+<meta name="description" content="The Mess Hall: the community forum of Ishtar Zarael Anu and Obsidian Mirror Arts &amp; Publications.">
+<link rel="stylesheet" href="messhall.css">
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<div class="glow-bg" aria-hidden="true"></div>
+
+<div class="wrap">
+  <div class="rig">
+    <svg class="traces" viewBox="0 0 1240 900" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f9ff"/><stop offset=".45" stop-color="#8e9bb8"/><stop offset=".7" stop-color="#e6ecf8"/><stop offset="1" stop-color="#7d89a6"/></linearGradient>
+        <radialGradient id="ball" cx=".35" cy=".35"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c3cde3"/><stop offset="1" stop-color="#5d6984"/></radialGradient>
+      </defs>
+      <path d="M70 120 H20 V40"/><circle cx="20" cy="40" r="10"/>
+      <path d="M70 200 H40 V260 H8"/><circle cx="8" cy="260" r="9"/>
+      <path d="M1170 120 H1220 V40"/><circle cx="1220" cy="40" r="10"/>
+      <path d="M1170 220 H1200 V300 H1234"/><circle cx="1234" cy="300" r="9"/>
+      <path d="M70 760 H30 V860"/><circle cx="30" cy="860" r="10"/>
+      <path d="M1170 760 H1210 V860"/><circle cx="1210" cy="860" r="10"/>
+    </svg>
+    <div class="bezel">
+      <div class="screen">
+        <header class="title">
+          <p class="status">Crew channel open<span class="cursor"> _</span></p>
+          <h1>The Mess Hall</h1>
+          <p>A gathering place for the crew. Read freely; posting needs a free GitHub account.</p>
+        </header>
+
+        <h2><img class="emo" src="emoji/satellite.svg" alt="">The Regs</h2>
+        <p class="note">Using the Mess Hall means you understand and accept The Regs.</p>
+        <ol class="rules">
+          <li><b>1</b><span>Don't be an asshole to others. Swearing is fine.</span></li>
+          <li><b>2</b><span>No racism, slurs or hate of any kind.</span></li>
+          <li><b>3</b><span>No porn and no gore. Artistic nudity is fine.</span></li>
+          <li><b>4</b><span>Keep it legal.</span></li>
+          <li><b>5</b><span>Stay on topic.</span></li>
+          <li><b>6</b><span>Links welcome. For videos, music and big files, post a link (YouTube, Internet Archive, Google Drive and so on). GitHub's upload limits: pictures and videos up to 10&nbsp;MB, other files up to 25&nbsp;MB.</span></li>
+          <li><b>7</b><span>Crew must be 13 or older (GitHub's rule).</span></li>
+          <li><b>8</b><span>Follow GitHub's rules as well: the <a href="https://docs.github.com/en/site-policy/github-terms/github-community-guidelines" target="_blank" rel="noopener">GitHub Community Guidelines</a> and <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies" target="_blank" rel="noopener">Acceptable Use Policies</a>.</span></li>
+        </ol>
+        <p class="note">Comments with slurs are hidden automatically. Anyone can report a post to GitHub.</p>
+
+        <h2><img class="emo" src="emoji/rocket.svg" alt="">Crew ranks</h2>
+        <p class="note">Ranks are earned automatically by taking part. Every comment and reply in The Mess Hall counts.</p>
+        <ul class="ranks" id="rank-key">
+          <li><img src="ranks/cadet.svg" alt=""><h3>Cadet</h3><p>1 post</p></li>
+          <li><img src="ranks/ensign.svg" alt=""><h3>Ensign</h3><p>10 posts</p></li>
+          <li><img src="ranks/lieutenant.svg" alt=""><h3>Lieutenant</h3><p>25 posts</p></li>
+          <li><img src="ranks/commander.svg" alt=""><h3>Commander</h3><p>50 posts</p></li>
+          <li><img src="ranks/captain.svg" alt=""><h3>Captain</h3><p>100 posts</p></li>
+          <li><img src="ranks/commodore.svg" alt=""><h3>Commodore</h3><p>250 posts</p></li>
+        </ul>
+        <div class="honour">
+          <img src="ranks/star-of-remembrance.svg" alt="">
+          <div>
+            <h3>Star of Remembrance <span class="tag gold">Honorary</span></h3>
+            <p>Held in memory of Clyde Reo Bougie, founding president of the Korea Veterans Association of Canada. This rank is never awarded to a member.</p>
+          </div>
+        </div>
+
+        <h2><img class="emo" src="emoji/alien.svg" alt="">Crew roster</h2>
+        <div class="roster" id="roster">
+          <p class="empty">The roster fills itself as the crew starts posting.</p>
+        </div>
+
+        <h2><img class="emo" src="emoji/ringed-planet.svg" alt="">The Observations Deck</h2>
+        <p class="legend"><span class="lt new"></span>New to you <span class="lt seen"></span>Visited</p>
+        <ul class="cats">
+          <li class="cat updates"><span class="dot"></span><div><h3>UPDATES <span class="tag">Ishtar posts</span></h3><p>Where I post stuff while still around</p></div></li>
+        </ul>
+        <div class="group">
+          <p class="ghead"><span>COSMIC &amp; ESOTERIC</span></p>
+          <ul class="cats">
+          <li class="cat"><span class="dot"></span><div><h3>THE ANUNNAKI/ ELOHIM</h3></div></li>
+          <li class="cat"><span class="dot"></span><div><h3>AWARA: THE CONSCIOUS UNIVERSE</h3><p>Awara and Simulation Theory, etc.</p></div></li>
+          <li class="cat"><span class="dot"></span><div><h3>C.G. JUNG &amp; SHADOW WORK</h3></div></li>
+          <li class="cat"><span class="dot"></span><div><h3>THE SHADOWS</h3><p>Occult Discussion</p></div></li>
+          <li class="cat"><span class="dot"></span><div><h3>THE WORKS OF ISHTAR ZARAEL ANU</h3></div></li>
+          </ul>
+        </div>
+        <div class="group">
+          <p class="ghead"><span>PLANETARY AFFAIRS</span></p>
+          <ul class="cats">
+          <li class="cat"><span class="dot"></span><div><h3>POLITICS</h3></div></li>
+          <li class="cat"><span class="dot"></span><div><h3>THE TRUE WORLD ORDER</h3></div></li>
+          <li class="cat"><span class="dot"></span><div><h3>DIVERSITY</h3><p>for all the Space Cowboys, Autastics &amp; Geniuses celebrating weirdness</p></div></li>
+          </ul>
+        </div>
+        <div class="group">
+          <p class="ghead"><span>FUTURE TECH</span></p>
+          <p class="gdesc">A.I., Robotics, Trans humanism, Bionics, Android Companions</p>
+          <ul class="cats">
+          <li class="cat"><span class="dot"></span><div><h3>A.I.</h3></div></li>
+          <li class="cat"><span class="dot"></span><div><h3>CYBERNETICS</h3></div></li>
+          <li class="cat"><span class="dot"></span><div><h3>NEURAL INTERFACING</h3></div></li>
+          <li class="cat"><span class="dot"></span><div><h3>ROBOTICS</h3><p>including companions</p></div></li>
+          <li class="cat"><span class="dot"></span><div><h3>BIONICS</h3></div></li>
+          <li class="cat"><span class="dot"></span><div><h3>BIOHACKING</h3></div></li>
+          <li class="cat"><span class="dot"></span><div><h3>CODERS STATION</h3></div></li>
+          </ul>
+        </div>
+        <div class="group">
+          <p class="ghead"><span>GENERAL</span></p>
+          <ul class="cats">
+          <li class="cat"><span class="dot"></span><div><h3>ZERO-G LOUNGE</h3><p>general</p></div></li>
+          <li class="cat"><span class="dot"></span><div><h3>POLLING STATION <span class="tag">Polls</span></h3><p>people create their own polls</p></div></li>
+          <li class="cat"><span class="dot"></span><div><h3>CELEBRATIONS</h3><p>birthdays, initiations, etc,</p></div></li>
+          <li class="cat"><span class="dot"></span><div><h3>SHIP LIBRARY</h3><p>PDFs of books and documents, linked from posts: occult, science, philosophy</p></div></li>
+          <li class="cat"><span class="dot"></span><div><h3>OCCULT CLASSIFIED ADS</h3><p>Tarot readers, Astrologers, new covens etc.</p></div></li>
+          </ul>
+        </div>
+
+        <h2><img class="emo" src="emoji/flying-saucer.svg" alt="">The trans-dimensional Space Lounge</h2>
+        <p class="note">Live crew chat. Sign in with GitHub to talk. The screen refreshes itself every 45 seconds, and never while you are typing.</p>
+        <!-- The trans-dimensional Space Lounge chat (giscus) loads here once Discussions is switched on. -->
+        <div class="forum" id="forum">
+          <div>
+            <p class="big">The trans-dimensional Space Lounge opens soon<span class="cursor"> _</span></p>
+            <p>Live chat will appear on this screen once the site goes live. This channel never closes: the crew can keep talking for as long as GitHub stands.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="credits">Emoji: <a href="https://github.com/microsoft/fluentui-emoji">Fluent Emoji</a> by Microsoft, MIT licence (<a href="emoji/LICENSE-fluent-emoji.txt">licence</a>). Rank badges: original designs.</p>
+</div>
+
+<script src="messhall.js"></script>
+</body>
+</html>
