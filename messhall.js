@@ -6,15 +6,22 @@
   function size(){var r=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*r;c.height=h*r;x.setTransform(r,0,0,r,0,0);
     fs=w<700?13:16;cols=Math.ceil(w/(fs*1.15));drops=[];for(var i=0;i<cols;i++)drops.push({y:Math.random()*h/fs,s:.55+Math.random()*.9,a:.35+Math.random()*.6});
     x.fillStyle='#01060d';x.fillRect(0,0,w,h);}
-  size();addEventListener('resize',size);
-  function draw(){
-    x.fillStyle='rgba(1,6,13,.085)';x.fillRect(0,0,w,h);
-    x.font=fs+"px 'Share Tech Mono', monospace";
-    for(var i=0;i<cols;i++){var d=drops[i],ch=glyphs[(Math.random()*glyphs.length)|0],px=i*fs*1.15,py=d.y*fs;
-      x.fillStyle='rgba(185,245,255,'+d.a+')';x.shadowColor='#1FE4F2';x.shadowBlur=8;x.fillText(ch,px,py);
-      x.shadowBlur=0;x.fillStyle='rgba(0,142,155,'+(d.a*.7)+')';x.fillText(glyphs[(Math.random()*glyphs.length)|0],px,py-fs);
-      d.y+=d.s;if(py>h&&Math.random()>.95){d.y=0;d.s=.55+Math.random()*.9;}}
+  size();
+  /* phones resize the window as the address bar slides away: don't restart the rain for that */
+  addEventListener('resize',function(){if(innerWidth!==w||Math.abs(innerHeight-h)>150)size();});
+  /* Calm drift: ROWS_PER_SECOND is the average fall speed, the same on every screen. Raise it for faster rain. */
+  var ROWS_PER_SECOND=7,TICK=1000/15,last=0;
+  function draw(now){
     if(!reduce)requestAnimationFrame(draw);
+    if(now-last<TICK)return;
+    var dt=Math.min(now-last,200)/1000;last=now;
+    x.fillStyle='rgba(1,6,13,.05)';x.fillRect(0,0,w,h);
+    x.font=fs+"px 'Share Tech Mono', monospace";
+    for(var i=0;i<cols;i++){var d=drops[i],row=Math.floor(d.y),px=i*fs*1.15,py=row*fs;
+      if(row!==d.row){d.row=row;
+        x.fillStyle='rgba(185,245,255,'+d.a+')';x.shadowColor='#1FE4F2';x.shadowBlur=8;x.fillText(glyphs[(Math.random()*glyphs.length)|0],px,py);
+        x.shadowBlur=0;x.fillStyle='rgba(0,142,155,'+(d.a*.7)+')';x.fillText(glyphs[(Math.random()*glyphs.length)|0],px,py-fs);}
+      d.y+=d.s*ROWS_PER_SECOND*dt;if(py>h&&Math.random()>.95){d.y=0;d.s=.55+Math.random()*.9;}}
   }
   requestAnimationFrame(draw);
 })();
