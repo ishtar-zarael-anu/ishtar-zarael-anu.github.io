@@ -10,12 +10,13 @@
   /* phones resize the window as the address bar slides away: don't restart the rain for that */
   addEventListener('resize',function(){if(innerWidth!==w||Math.abs(innerHeight-h)>150)size();});
   /* Calm drift: ROWS_PER_SECOND is the average fall speed, the same on every screen. Raise it for faster rain. */
-  var ROWS_PER_SECOND=7,TICK=1000/15,last=0;
+  var ROWS_PER_SECOND=2.5,TICK=1000/15,last=0,fade=0;
   function draw(now){
     if(!reduce)requestAnimationFrame(draw);
     if(now-last<TICK)return;
     var dt=Math.min(now-last,200)/1000;last=now;
-    x.fillStyle='rgba(1,6,13,.05)';x.fillRect(0,0,w,h);
+    /* the trails fade in step with the fall, so they keep the same length at any speed */
+    fade+=dt*ROWS_PER_SECOND;if(fade>=.47){fade=0;x.fillStyle='rgba(1,6,13,.05)';x.fillRect(0,0,w,h);}
     x.font=fs+"px 'Share Tech Mono', monospace";
     for(var i=0;i<cols;i++){var d=drops[i],row=Math.floor(d.y),px=i*fs*1.15,py=row*fs;
       if(row!==d.row){d.row=row;
