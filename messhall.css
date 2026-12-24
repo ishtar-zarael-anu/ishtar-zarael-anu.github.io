@@ -170,3 +170,10 @@ h2 .emo{width:1.5em;height:1.5em;flex:none;filter:drop-shadow(0 0 6px rgba(31,22
 
 /* stops the page sliding sideways on an upright iPad */
 html{overflow-x:clip}
+
+/* the Admiral: Ishtar's own rank */
+.ranks li.admiral{grid-column:1/-1;border-color:rgba(211,155,255,.65);box-shadow:0 0 16px -4px #b44cff}
+.ranks li.admiral img{filter:drop-shadow(0 0 10px rgba(31,228,242,.7))}
+.roster tr.admiral td{background:rgba(180,76,255,.12);color:#f2e6ff}
+@media(min-width:600px){.ranks{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.ranks{grid-template-columns:repeat(6,1fr)}}

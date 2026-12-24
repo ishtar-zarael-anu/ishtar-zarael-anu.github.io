@@ -33,12 +33,14 @@
   function get(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();});}
   Promise.all([get('ranks.json'),get('crew.json')]).then(function(d){
     var ranks=d[0].ranks,crew=(d[1].crew||[]).slice();
+    /* appointed ranks (the Admiral) are given, not earned, and always head the roster */
+    var given={};(d[0].appointed||[]).forEach(function(k){given[k.login]=k;if(!crew.some(function(m){return m.login===k.login;}))crew.push({login:k.login,posts:0});});
     if(!crew.length)return;
     function rankOf(n){var r=null;ranks.forEach(function(k){if(n>=k.posts)r=k;});return r;}
-    crew.sort(function(a,b){return b.posts-a.posts||a.login.localeCompare(b.login);});
+    crew.sort(function(a,b){return (given[b.login]?1:0)-(given[a.login]?1:0)||b.posts-a.posts||a.login.localeCompare(b.login);});
     var t=document.createElement('table'),hd=t.insertRow();
     ['Crew member','Rank','Posts'].forEach(function(h){var th=document.createElement('th');th.textContent=h;hd.appendChild(th);});
-    crew.forEach(function(m){var k=rankOf(m.posts);if(!k)return;var tr=t.insertRow();
+    crew.forEach(function(m){var k=given[m.login]||rankOf(m.posts);if(!k)return;var tr=t.insertRow();if(given[m.login])tr.className='admiral';
       var a=document.createElement('a');a.href='https://github.com/'+encodeURIComponent(m.login);a.textContent=m.login;a.rel='noopener';
       tr.insertCell().appendChild(a);
       var c=tr.insertCell(),i=document.createElement('img');i.src=k.badge;i.alt='';c.appendChild(i);c.appendChild(document.createTextNode(k.name));
