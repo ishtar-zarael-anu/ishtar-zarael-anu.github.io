@@ -1,6 +1,7 @@
 # The Mess Hall: runs by itself, free on a public repository, no upkeep needed.
 # - Guard: hides (minimizes) any new or edited comment containing a word from guard/blocked-words.txt.
 #   It never locks or closes anything.
+# - Updates lock: locks posts in UPDATES only, so nobody but Ishtar adds to them. No other forum, nor the chat, is ever locked.
 # - Crew roster: recounts every member's comments and replies, writes crew.json, and publishes the site.
 # - Forums: finds the Discussions categories, so a new forum lights up on the page by itself (forum.json).
 # One-time setup: Settings > Pages > Source: "GitHub Actions"; Settings > General > Features: Discussions on.
@@ -11,7 +12,7 @@ on:
   discussion_comment:
     types: [created, edited, deleted]
   discussion:
-    types: [created, deleted]
+    types: [created, deleted, category_changed]
   push:
     branches: [main]
   schedule:
@@ -32,6 +33,16 @@ jobs:
       - uses: actions/checkout@v7
       - name: Hide comments that contain slurs
         run: node tools/guard.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  updates-lock:
+    if: github.event_name != 'discussion_comment'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Lock posts in UPDATES
+        run: node tools/updates-lock.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
